@@ -3,9 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Visualizing the Verse — A research-creation video project by Lana das Neves Ravbar Oliveira. Slovenian poetry in the French language.">
-  <meta name="author" content="Lana das Neves Ravbar Oliveira">
-  <title>Lana Ravbar — Visualizing the Verse</title>
+  <meta name="description" content="Visualizing the Verse is a planned independent video poem by Lana das Neves Oliveira Ravbar, based on the poem 8. by Meta Kušar, to be filmed in Paris in 2027.">
+  <meta name="author" content="Lana das Neves Oliveira Ravbar">
+  <title>Lana Ravbar, Visualizing the Verse</title>
+  <link rel="canonical" href="https://lanaravbar.art/">
+  <link rel="icon" href="data:,">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lanaravbar.art/">
+  <meta property="og:title" content="Lana Ravbar, Visualizing the Verse">
+  <meta property="og:description" content="Visualizing the Verse is a planned independent video poem by Lana das Neves Oliveira Ravbar, based on the poem 8. by Meta Kušar, to be filmed in Paris in 2027.">
+  <meta property="og:image" content="https://lanaravbar.art/lana-portrait-additional.jpg">
+  <meta property="og:locale" content="en">
+  <meta property="og:site_name" content="Lana Ravbar">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Lana Ravbar, Visualizing the Verse">
+  <meta name="twitter:description" content="Visualizing the Verse is a planned independent video poem by Lana das Neves Oliveira Ravbar, based on the poem 8. by Meta Kušar, to be filmed in Paris in 2027.">
+  <meta name="twitter:image" content="https://lanaravbar.art/lana-portrait-additional.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -351,6 +364,36 @@
       color: var(--text-secondary);
     }
 
+    /* Additional project notes */
+    .locations-note {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      max-width: 800px;
+    }
+
+    .locations-note h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .locations-note p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .locations-note ul {
+      column-count: 2;
+      column-gap: 32px;
+      list-style: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .locations-note li { margin-bottom: 4px; }
+
     /* CV */
     .cv-container {
       display: grid;
@@ -536,10 +579,59 @@
       transform: translateY(0);
     }
 
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-hint { animation: none; }
+      .reveal { transition: none; transform: none; }
+    }
+
     /* Mobile */
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .mobile-menu-btn { display: block; }
+      .nav-container { position: relative; }
+      .logo { white-space: nowrap; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: -24px;
+        right: -24px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 24px 16px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links > li > a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+      }
+      .lang-switcher {
+        margin: 8px 0 0;
+        padding: 12px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      .lang-btn {
+        min-width: 44px;
+        min-height: 44px;
+      }
+      .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+      }
 
       .project-grid,
       .poem-container,
@@ -550,6 +642,7 @@
 
       .cv-sidebar { text-align: left; }
       .artist-photo { margin: 0 auto 20px; display: block; }
+      .locations-note ul { column-count: 1; }
 
       section { padding: 80px 20px 40px; }
       .poem-column { padding: 24px; }
@@ -561,7 +654,7 @@
   <nav>
     <div class="nav-container">
       <a href="#" class="logo">Lana Ravbar</a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="main-navigation">
         <li><a href="#project" data-i18n="nav_project">Project</a></li>
         <li><a href="#poem" data-i18n="nav_poem">Poem</a></li>
         <li><a href="#approach" data-i18n="nav_approach">Approach</a></li>
@@ -574,56 +667,58 @@
           <button class="lang-btn" data-lang="pt" onclick="setLanguage('pt')">PT</button>
         </li>
       </ul>
-      <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+      <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation">☰</button>
     </div>
   </nav>
 
   <section id="hero">
-    <div class="hero-label" data-i18n="hero_label">Research-Creation Video Project</div>
+    <div class="hero-label" data-i18n="hero_label">Independent artistic project</div>
     <h1 class="hero-title" data-i18n="hero_title">Visualizing the Verse</h1>
-    <p class="hero-subtitle" data-i18n="hero_subtitle">A research-creation video project of Slovenian poets in the French language</p>
+    <p class="hero-subtitle" data-i18n="hero_subtitle">A planned independent video poem of a Slovenian poem, in Slovenian and in French, to be filmed in Paris</p>
     <div class="hero-line"></div>
-    <p class="hero-byline" data-i18n="hero_byline">By Lana das Neves Ravbar Oliveira</p>
+    <p class="hero-byline" data-i18n="hero_byline">By Lana das Neves Oliveira Ravbar</p>
     <div class="scroll-hint">Scroll</div>
   </section>
 
   <section id="project" class="reveal">
     <h2 class="section-title" data-i18n="project_title">The Project</h2>
-    <p class="section-subtitle" data-i18n="project_subtitle">An initiative for the direct implementation of the Slovenian-French Action Plan for 2024–2027</p>
+    <p class="section-subtitle" data-i18n="project_subtitle">An independent artistic project, planned for Paris in 2027. It is not part of a study programme. It has not started yet, and it is not yet funded.</p>
 
     <div class="project-grid">
       <div class="project-text">
-        <p data-i18n="project_p1">This initiative brings together the Faculty of Design in Ljubljana and ECV École de Création Visuelle in Paris to create an animated short film based on the poem <em>“8.”</em> by Slovenian poet Meta Kušar.</p>
-        <p data-i18n="project_p2">The film blends special visual effects with real footage filmed in Paris, integrating kinetic typography and motion design to bring the poem into physical space. It serves as a direct implementation of the Slovenian-French Action Plan for 2024–2027.</p>
-        <p data-i18n="project_p3">Spanning two semesters (winter 2026/27 and summer 2027), the project is structured as a single, indivisible academic block combining technical acquisition in Paris with full production and finalization.</p>
+        <p data-i18n="project_p1">Visualizing the Verse is an independent artistic project by Lana das Neves Oliveira Ravbar. She will create a new short video poem, about 3 to 5 minutes long, based on the poem "8." by the Slovenian poet Meta Kušar, with the French translation by Barbara Pogačnik and Alain Lance.</p>
+        <p data-i18n="project_p2">The poem will be heard and seen in Slovenian and in French, through footage that will be filmed in Paris and its surroundings. Kinetic typography, motion design and compositing will put the words into the filmed spaces. Each line is matched with a real place, so the viewer understands the poem through the images, in both languages at once.</p>
+        <p data-i18n="project_p3">The work is planned for 21 days in Paris, from 29 April to 19 May 2027. Travel is by FlixBus from Ljubljana and back, on 28 April and 20 May 2027. The project has not started yet and is not yet funded. The finished video poem will be submitted to festivals and published on Vimeo and YouTube, free to watch.</p>
       </div>
 
       <div>
-        <div class="info-card" style="margin-bottom: 20px;">
-          <h3 data-i18n="project_goals_title">Strategic Goals</h3>
-          <ul>
-            <li data-i18n="project_goal_1">Support student mobility and university partnerships</li>
-            <li data-i18n="project_goal_2">Co-produce Slovenian-French films</li>
-            <li data-i18n="project_goal_3">Promote cultural contacts between France and Slovenia</li>
-            <li data-i18n="project_goal_4">Support the mobility of artists</li>
-          </ul>
-        </div>
-
         <div class="info-card">
-          <h3 data-i18n="project_inst_title">Partner Institutions</h3>
+          <h3 data-i18n="project_goals_title">The plan</h3>
           <ul>
-            <li><strong>Faculty of Design, Ljubljana</strong><span data-i18n="project_inst_fd"> — Academic supervision & project validation</span></li>
-            <li><strong>ECV, Paris</strong><span data-i18n="project_inst_ecv"> — Technical training, mentorship & ECTS</span></li>
-            <li><strong>Ministry of Foreign and European Affairs of Slovenia</strong><span data-i18n="project_inst_min"> — Strategic support for cultural diplomacy</span></li>
+            <li data-i18n="project_goal_1">A new bilingual video poem, about 3 to 5 minutes long</li>
+            <li data-i18n="project_goal_2">Filming in Paris from 29 April to 19 May 2027 (21 days)</li>
+            <li data-i18n="project_goal_4">Free publication on Vimeo and YouTube</li>
           </ul>
         </div>
       </div>
     </div>
+      <div class="locations-note">
+        <h3 data-i18n="locations_title">Planned filming locations</h3>
+        <p data-i18n="locations_intro">This list is not final. The places will be confirmed on site, following each site's rules for filming.</p>
+        <ul>
+          <li>Jardin du Luxembourg</li>
+          <li>Musée Rodin (sculpture garden)</li>
+          <li>Jardin du Palais-Royal</li>
+          <li>Crédit Municipal de Paris</li>
+          <li>Arc de Triomphe</li>
+        </ul>
+      </div>
+
   </section>
 
   <section id="poem" class="reveal">
     <h2 class="section-title">8.</h2>
-    <p class="section-subtitle" data-i18n="poem_subtitle">Meta Kušar — Original Slovenian with French translation</p>
+    <p class="section-subtitle" data-i18n="poem_subtitle">Meta Kušar, original Slovenian, with the French translation by Barbara Pogačnik and Alain Lance</p>
 
     <div class="poem-container">
       <div class="poem-column">
@@ -661,7 +756,7 @@ pas idolâtrer.</div>
       </div>
     </div>
 
-    <p class="poem-note" data-i18n="poem_note">The poem explores how nature remains constant while the poet's mind wanders through time, memory, and loss — a perfect subject for visual translation.</p>
+    <p class="poem-note" data-i18n="poem_note">The poem explores how nature remains constant while the poet's mind wanders through time, memory and loss. It is a strong subject for a visual reading.</p>
     <div class="poem-links">
       <a href="https://www.poetryinternational.com/en/poets-poems/poems/poem/103-5237_8#lang-org" target="_blank">Poetry International</a>
       <a href="https://nouages.com/2021/08/26/meta-kusar-slovenie" target="_blank">Nouages</a>
@@ -670,7 +765,7 @@ pas idolâtrer.</div>
 
   <section id="approach" class="reveal">
     <h2 class="section-title" data-i18n="approach_title">Artistic Approach</h2>
-    <p class="section-subtitle" data-i18n="approach_subtitle">Instead of simple subtitles, the project uses advanced digital motion graphics to merge text with reality.</p>
+    <p class="section-subtitle" data-i18n="approach_subtitle">The text of the poem will not appear only as subtitles. It becomes part of the image.</p>
 
     <div class="approach-grid">
       <div class="approach-card">
@@ -683,54 +778,51 @@ pas idolâtrer.</div>
       </div>
       <div class="approach-card">
         <h4 data-i18n="approach_3_title">Compositing</h4>
-        <p data-i18n="approach_3_desc">Seamlessly blending digital text with live-action footage filmed in Paris.</p>
+        <p data-i18n="approach_3_desc">Blending digital text with live footage that will be filmed in Paris.</p>
       </div>
       <div class="approach-card">
         <h4 data-i18n="approach_4_title">French Art Integration</h4>
-        <p data-i18n="approach_4_desc">Incorporating diverse French art pieces to bridge Slovenian poetry with French visual culture.</p>
+        <p data-i18n="approach_4_desc">References to French art and heritage, such as gardens, sculptures and monuments in Paris, connect the Slovenian poem with French visual culture.</p>
       </div>
     </div>
   </section>
 
   <section id="cv" class="reveal">
     <h2 class="section-title" data-i18n="cv_title">Artist CV</h2>
-    <p class="section-subtitle" data-i18n="cv_subtitle">Visual artist and filmmaker based in Ljubljana, Slovenia.</p>
+    <p class="section-subtitle" data-i18n="cv_subtitle">Visual artist based in Ljubljana, Slovenia. She studies at the Faculty of Design in Ljubljana.</p>
 
     <div class="cv-container">
       <div class="cv-sidebar">
-        <img src="lana-portrait.jpg" alt="Lana Ravbar" class="artist-photo">
-        <h3>Lana das Neves<br>Ravbar Oliveira</h3>
-        <div class="role" data-i18n="cv_role">Visual Artist & Filmmaker</div>
-        <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:20px;" data-i18n="cv_bio">Visual Communication student with a specialized focus on motion graphics and video editing. Highly adaptable, creative, and experienced in international studio environments.</p>
+        <img src="lana-portrait-additional.jpg" alt="Portrait of Lana das Neves Oliveira Ravbar" class="artist-photo">
+        <h3>Lana das Neves Oliveira<br>Ravbar</h3>
+        <div class="role" data-i18n="cv_role">Visual artist</div>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:20px;" data-i18n="cv_bio">Student of Visual Communication at the Faculty of Design in Ljubljana, with a focus on motion graphics, VFX and compositing. She has worked in international studio environments in Brazil and Italy, including visual effects on two Hello Kitty episodes at Split Studio for Sanrio.</p>
         <div style="font-size:0.85rem;">
           <strong style="color:var(--text);" data-i18n="cv_contact_title">Contact</strong><br>
-          <a href="mailto:lanaravbar@gmail.com" style="color:var(--accent); text-decoration:none;">lanaravbar@gmail.com</a><br>
-          <span style="color:var(--text-secondary);">(+386) 69 764 628</span><br>
-          <span style="color:var(--text-secondary); font-size:0.75rem;">Kardeljeva ploščad 5, 1000 Ljubljana</span>
+          <a href="mailto:lanaravbar@gmail.com" style="color:var(--accent); text-decoration:none;">lanaravbar@gmail.com</a>
         </div>
       </div>
 
       <div class="cv-main">
         <h4 data-i18n="cv_education_title">Education</h4>
-        <p><strong data-i18n="cv_edu_1_school">Faculty of Design, Ljubljana</strong><br><span data-i18n="cv_edu_1_desc">BA in Visual Communication — 2nd Year (ongoing), EQF Level 6</span></p>
-        <p><strong>ECV École de Création Visuelle, Paris</strong><br><span data-i18n="cv_edu_2_desc">Exchange Program, Animation Cinema — Winter/Summer 2026–2027 (planned)</span></p>
+        <p><strong data-i18n="cv_edu_1_school">Faculty of Design, Ljubljana</strong><br><span data-i18n="cv_edu_1_desc">BA in Visual Communication, 2024 to present, EQF Level 6</span></p>
 
         <h4 data-i18n="cv_work_title">Work Experience</h4>
 
         <div class="work-entry">
-          <div class="work-title" data-i18n="cv_work_1_title">Post-Production Supervisor — Split Studio</div>
-          <div class="work-meta" data-i18n="cv_work_1_meta">São Paulo, Brazil | July 2025 – September 2025</div>
-          <div class="work-skills" data-i18n="cv_work_1_skills">Visual effects, shading, video editing, image editing, sound editing</div>
+          <div class="work-title" data-i18n="cv_work_1_title">Post-production intern (VFX), Split Studio</div>
+          <div class="work-meta" data-i18n="cv_work_1_meta">São Paulo, Brazil | July 2025 to September 2025</div>
+          <div class="work-skills" data-i18n="cv_work_1_skills">Visual effects (VFX) on two episodes of a Hello Kitty animated series produced by Split Studio for Sanrio. Compositing, shading, and video, image and sound editing.</div>
         </div>
 
         <div class="work-entry">
-          <div class="work-title" data-i18n="cv_work_2_title">3D Animator — Sintesi / HUB</div>
-          <div class="work-meta" data-i18n="cv_work_2_meta">Trieste, Italy | January 2023 – February 2023</div>
-          <div class="work-skills" data-i18n="cv_work_2_skills">3D sculpting, animation, video editing, image editing</div>
+          <div class="work-title" data-i18n="cv_work_2_title">3D animation intern, Sintesi/HUB</div>
+          <div class="work-meta" data-i18n="cv_work_2_meta">Trieste, Italy | January 2023 to February 2023</div>
+          <div class="work-skills" data-i18n="cv_work_2_skills">A short 3D animated video for Old Wild West. 3D sculpting, animation, and image and video editing.</div>
         </div>
 
-        <h4 data-i18n="cv_projects_title">Selected Project</h4>
-        <p><strong data-i18n="cv_project_1_title">Visualizing the Verse</strong> <span style="color:var(--text-secondary);">(2025–2027)</span><br><span data-i18n="cv_project_1_desc">Research-creation video project supported by the Faculty of Design and aligned with the Slovenian-French Action Plan 2024–2027. A 3–5 minute animated short film based on Meta Kušar's poem "8."</span></p>
+        <h4 data-i18n="cv_projects_title">Personal artistic project</h4>
+        <p><strong data-i18n="cv_project_1_title">Visualizing the Verse</strong> <span style="color:var(--text-secondary);" data-i18n="cv_project_1_dates">(planned for 2027)</span><br><span data-i18n="cv_project_1_desc">A planned independent video poem, about 3 to 5 minutes, based on the poem "8." by Meta Kušar, with the French translation by Barbara Pogačnik and Alain Lance. To be filmed in Paris from 29 April to 19 May 2027. The project has not started yet and is not yet funded.</span></p>
 
         <h4 data-i18n="cv_skills_title">Areas of Practice</h4>
         <div class="tag-list">
@@ -755,8 +847,8 @@ pas idolâtrer.</div>
         </div>
         <div class="lang-level">
           <span class="lang-name" data-i18n="cv_lang_2_name">Slovenian</span>
-          <div class="lang-bar"><div class="lang-fill" style="width:90%"></div></div>
-          <span class="lang-label" data-i18n="cv_lang_2_level">C1</span>
+          <div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div>
+          <span class="lang-label" data-i18n="cv_lang_2_level">B2</span>
         </div>
         <div class="lang-level">
           <span class="lang-name" data-i18n="cv_lang_3_name">English</span>
@@ -774,298 +866,286 @@ pas idolâtrer.</div>
 
   <section id="contact" class="reveal">
     <h2 class="section-title" data-i18n="contact_title">Contact</h2>
-    <p data-i18n="contact_p">For inquiries regarding the project, institutional collaboration, or press:</p>
+    <p data-i18n="contact_p">For questions about the project, or for press:</p>
     <a href="mailto:lanaravbar@gmail.com" class="contact-email">lanaravbar@gmail.com</a>
     <p class="contact-institution" data-i18n="contact_institution">Faculty of Design, Ljubljana</p>
   </section>
 
   <footer>
-    <p data-i18n="footer">© 2025 Lana das Neves Ravbar Oliveira. Project supported by the Faculty of Design, Ljubljana.</p>
+    <p data-i18n="footer">© 2026 Lana das Neves Oliveira Ravbar</p>
   </footer>
 
   <script>
     const i18n = {
-      en: {
-        nav_project: "Project",
-        nav_poem: "Poem",
-        nav_approach: "Approach",
-        nav_cv: "Artist CV",
-        nav_contact: "Contact",
-        hero_label: "Research-Creation Video Project",
-        hero_title: "Visualizing the Verse",
-        hero_subtitle: "A research-creation video project of Slovenian poets in the French language",
-        hero_byline: "By Lana das Neves Ravbar Oliveira",
-        project_title: "The Project",
-        project_subtitle: "An initiative for the direct implementation of the Slovenian-French Action Plan for 2024–2027",
-        project_p1: "This initiative brings together the Faculty of Design in Ljubljana and ECV École de Création Visuelle in Paris to create an animated short film based on the poem \"8.\" by Slovenian poet Meta Kušar.",
-        project_p2: "The film blends special visual effects with real footage filmed in Paris, integrating kinetic typography and motion design to bring the poem into physical space. It serves as a direct implementation of the Slovenian-French Action Plan for 2024–2027.",
-        project_p3: "Spanning two semesters (winter 2026/27 and summer 2027), the project is structured as a single, indivisible academic block combining technical acquisition in Paris with full production and finalization.",
-        project_goals_title: "Strategic Goals",
-        project_goal_1: "Support student mobility and university partnerships",
-        project_goal_2: "Co-produce Slovenian-French films",
-        project_goal_3: "Promote cultural contacts between France and Slovenia",
-        project_goal_4: "Support the mobility of artists",
-        project_inst_title: "Partner Institutions",
-        project_inst_fd: " — Academic supervision & project validation",
-        project_inst_ecv: " — Technical training, mentorship & ECTS",
-        project_inst_min: " — Strategic support for cultural diplomacy",
-        poem_subtitle: "Meta Kušar — Original Slovenian with French translation",
-        poem_note: "The poem explores how nature remains constant while the poet's mind wanders through time, memory, and loss — a perfect subject for visual translation.",
-        approach_title: "Artistic Approach",
-        approach_subtitle: "Instead of simple subtitles, the project uses advanced digital motion graphics to merge text with reality.",
-        approach_1_title: "Motion Design",
-        approach_1_desc: "Morphing objects into one another to visualize poetic transitions between memory, nature, and the body.",
-        approach_2_title: "Kinetic Typography",
-        approach_2_desc: "Animating words so they move and react like living elements within the frame.",
-        approach_3_title: "Compositing",
-        approach_3_desc: "Seamlessly blending digital text with live-action footage filmed in Paris.",
-        approach_4_title: "French Art Integration",
-        approach_4_desc: "Incorporating diverse French art pieces to bridge Slovenian poetry with French visual culture.",
-        cv_title: "Artist CV",
-        cv_subtitle: "Visual artist and filmmaker based in Ljubljana, Slovenia.",
-        cv_role: "Visual Artist & Filmmaker",
-        cv_bio: "Visual Communication student with a specialized focus on motion graphics and video editing. Highly adaptable, creative, and experienced in international studio environments.",
-        cv_education_title: "Education",
-        cv_edu_1_school: "Faculty of Design, Ljubljana",
-        cv_edu_1_desc: "BA in Visual Communication — 2nd Year (ongoing), EQF Level 6",
-        cv_edu_2_desc: "Exchange Program, Animation Cinema — Winter/Summer 2026–2027 (planned)",
-        cv_work_title: "Work Experience",
-        cv_work_1_title: "Post-Production Supervisor — Split Studio",
-        cv_work_1_meta: "São Paulo, Brazil | July 2025 – September 2025",
-        cv_work_1_skills: "Visual effects, shading, video editing, image editing, sound editing",
-        cv_work_2_title: "3D Animator — Sintesi / HUB",
-        cv_work_2_meta: "Trieste, Italy | January 2023 – February 2023",
-        cv_work_2_skills: "3D sculpting, animation, video editing, image editing",
-        cv_projects_title: "Selected Project",
-        cv_project_1_title: "Visualizing the Verse",
-        cv_project_1_desc: "Research-creation video project supported by the Faculty of Design and aligned with the Slovenian-French Action Plan 2024–2027. A 3–5 minute animated short film based on Meta Kušar's poem \"8.\"",
-        cv_skills_title: "Areas of Practice",
-        cv_languages_title: "Languages",
-        cv_lang_1_name: "Portuguese",
-        cv_lang_1_level: "Native",
-        cv_lang_2_name: "Slovenian",
-        cv_lang_2_level: "C1",
-        cv_lang_3_name: "English",
-        cv_lang_3_level: "C1",
-        cv_lang_4_name: "French",
-        cv_lang_4_level: "B1 (learning)",
-        cv_contact_title: "Contact",
-        contact_title: "Contact",
-        contact_p: "For inquiries regarding the project, institutional collaboration, or press:",
-        contact_institution: "Faculty of Design, Ljubljana",
-        footer: "© 2025 Lana das Neves Ravbar Oliveira. Project supported by the Faculty of Design, Ljubljana."
-      },
-      sl: {
-        nav_project: "Projekt",
-        nav_poem: "Pesem",
-        nav_approach: "Pristop",
-        nav_cv: "Umetnikov CV",
-        nav_contact: "Kontakt",
-        hero_label: "Raziskovalno-ustvarjalni video projekt",
-        hero_title: "Vizualizacija verza",
-        hero_subtitle: "Raziskovalno-ustvarjalni video projekt slovenskih pesnikov v francoščini",
-        hero_byline: "Avtorica: Lana das Neves Ravbar Oliveira",
-        project_title: "Projekt",
-        project_subtitle: "Pobuda za neposredno uresničitev Akcijskega načrta Slovenija–Francija 2024–2027",
-        project_p1: "Ta pobuda združuje Fakulteto za dizajn v Ljubljani in ECV École de Création Visuelle v Parizu za ustvarjanje animiranega kratkega filma na podlagi pesmi \"8.\" slovenske pesnice Mete Kušar.",
-        project_p2: "Film združuje posebne vizualne učinke s posnetki, posnetimi v Parizu, ter integrira kinetično tipografijo in motion design, da pesem pripelje v fizični prostor. Predstavlja neposredno uresničitev Akcijskega načrta Slovenija–Francija 2024–2027.",
-        project_p3: "Projekt traja dva semestra (zima 2026/27 in poletje 2027) in je strukturiran kot enoten, nedeljiv akademski sklop, ki združuje tehnično usposabljanje v Parizu s polno produkcijo in finalizacijo.",
-        project_goals_title: "Strateški cilji",
-        project_goal_1: "Podpora mobilnosti študentov in partnerstvom med univerzami",
-        project_goal_2: "Koprodukcija slovensko-francoskih filmov",
-        project_goal_3: "Spodbujanje kulturnih stikov med Francijo in Slovenijo",
-        project_goal_4: "Podpora mobilnosti umetnikov",
-        project_inst_title: "Partnerske institucije",
-        project_inst_fd: " — Akademski nadzor in validacija projekta",
-        project_inst_ecv: " — Tehnično usposabljanje, mentorstvo in ECTS",
-        project_inst_min: " — Strateška podpora za kulturno diplomacijo",
-        poem_subtitle: "Meta Kušar — Izvirni slovenski tekst s francoskim prevodom",
-        poem_note: "Pesem raziskuje, kako narava ostaja nespremenjena, medtem ko se pesnikov um potepa skozi čas, spomin in izgubo — popolna tema za vizualni prevod.",
-        approach_title: "Umetniški pristop",
-        approach_subtitle: "Namesto preprostih podnapisov projekt uporablja napredno digitalno animacijo, da združi besedilo z resničnostjo.",
-        approach_1_title: "Motion design",
-        approach_1_desc: "Preoblikovanje predmetov drug v drugega za vizualizacijo pesniških prehodov med spominom, naravo in telesom.",
-        approach_2_title: "Kinetična tipografija",
-        approach_2_desc: "Animacija besed, da se gibljejo in odzivajo kot živi elementi v kadru.",
-        approach_3_title: "Kompoziting",
-        approach_3_desc: "Brezšivno zlivanje digitalnega besedila s posnetki v živo, posnetimi v Parizu.",
-        approach_4_title: "Integracija francoske umetnosti",
-        approach_4_desc: "Vključitev različnih francoskih umetniških del za povezovanje slovenske poezije s francosko vizualno kulturo.",
-        cv_title: "Umetnikov CV",
-        cv_subtitle: "Vizualna umetnica in filmarka iz Ljubljane, Slovenija.",
-        cv_role: "Vizualna umetnica in filmarka",
-        cv_bio: "Študentka vizualne komunikacije s specializacijo za motion graphics in video montažo. Zelo prilagodljiva, ustvarjalna in izkušena v mednarodnih studijskih okoljih.",
-        cv_education_title: "Izobrazba",
-        cv_edu_1_school: "Fakulteta za dizajn, Ljubljana",
-        cv_edu_1_desc: "BA Vizualna komunikacija — 2. letnik (v teku), raven EQF 6",
-        cv_edu_2_desc: "Izmenjava, Animacijski film — Zimski/poletni semester 2026–2027 (načrtovano)",
-        cv_work_title: "Delovne izkušnje",
-        cv_work_1_title: "Nadzornica postprodukcije — Split Studio",
-        cv_work_1_meta: "São Paulo, Brazilija | julij 2025 – september 2025",
-        cv_work_1_skills: "Vizualni učinki, senčenje, video montaža, obdelava slik, zvočna montaža",
-        cv_work_2_title: "3D animatorica — Sintesi / HUB",
-        cv_work_2_meta: "Trst, Italija | januar 2023 – februar 2023",
-        cv_work_2_skills: "3D kiparstvo, animacija, video montaža, obdelava slik",
-        cv_projects_title: "Izbrani projekt",
-        cv_project_1_title: "Vizualizacija verza",
-        cv_project_1_desc: "Raziskovalno-ustvarjalni video projekt, podprt s strani Fakultete za dizajn in usklajen z Akcijskim načrtom Slovenija–Francija 2024–2027. 3–5 minutni animirani kratki film na podlagi pesmi \"8.\" Mete Kušar.",
-        cv_skills_title: "Področja prakse",
-        cv_languages_title: "Jeziki",
-        cv_lang_1_name: "Portugalščina",
-        cv_lang_1_level: "Materinščina",
-        cv_lang_2_name: "Slovenščina",
-        cv_lang_2_level: "C1",
-        cv_lang_3_name: "Angleščina",
-        cv_lang_3_level: "C1",
-        cv_lang_4_name: "Francoščina",
-        cv_lang_4_level: "B1 (učenje)",
-        cv_contact_title: "Kontakt",
-        contact_title: "Kontakt",
-        contact_p: "Za povpraševanja v zvezi s projektom, institucionalnim sodelovanjem ali mediji:",
-        contact_institution: "Fakulteta za dizajn, Ljubljana",
-        footer: "© 2025 Lana das Neves Ravbar Oliveira. Projekt podpira Fakulteta za dizajn, Ljubljana."
-      },
-      fr: {
-        nav_project: "Projet",
-        nav_poem: "Poème",
-        nav_approach: "Démarche",
-        nav_cv: "CV de l'artiste",
-        nav_contact: "Contact",
-        hero_label: "Projet vidéo de recherche-création",
-        hero_title: "Visualiser le vers",
-        hero_subtitle: "Un projet vidéo de recherche-création sur les poètes slovènes en langue française",
-        hero_byline: "Par Lana das Neves Ravbar Oliveira",
-        project_title: "Le Projet",
-        project_subtitle: "Une initiative pour la mise en œuvre directe du Plan d'action Slovénie–France 2024–2027",
-        project_p1: "Cette initiative réunit la Faculté de Design de Ljubljana et l'ECV École de Création Visuelle de Paris pour créer un court métrage animé basé sur le poème \"8.\" de la poétesse slovène Meta Kušar.",
-        project_p2: "Le film mêle effets visuels spéciaux et images réelles tournées à Paris, intégrant typographie cinétique et motion design pour incarner le poème dans l'espace physique. Il constitue une mise en œuvre directe du Plan d'action Slovénie–France 2024–2027.",
-        project_p3: "S'étendant sur deux semestres (hiver 2026/27 et été 2027), le projet est structuré comme un bloc académique unique et indivisible combinant l'acquisition technique à Paris avec la production complète et la finalisation.",
-        project_goals_title: "Objectifs stratégiques",
-        project_goal_1: "Soutenir la mobilité étudiante et les partenariats universitaires",
-        project_goal_2: "Co-produire des films slovéno-français",
-        project_goal_3: "Promouvoir les contacts culturels entre la France et la Slovénie",
-        project_goal_4: "Soutenir la mobilité des artistes",
-        project_inst_title: "Institutions partenaires",
-        project_inst_fd: " — Supervision académique et validation du projet",
-        project_inst_ecv: " — Formation technique, mentorat et ECTS",
-        project_inst_min: " — Soutien stratégique pour la diplomatie culturelle",
-        poem_subtitle: "Meta Kušar — Texte original slovène avec traduction française",
-        poem_note: "Le poème explore comment la nature reste constante tandis que l'esprit du poète vagabonde à travers le temps, la mémoire et la perte — un sujet parfait pour la traduction visuelle.",
-        approach_title: "Démarche artistique",
-        approach_subtitle: "Au lieu de simples sous-titres, le projet utilise des animations numériques avancées pour fusionner le texte avec la réalité.",
-        approach_1_title: "Motion design",
-        approach_1_desc: "Métamorphoser les objets les uns dans les autres pour visualiser les transitions poétiques entre mémoire, nature et corps.",
-        approach_2_title: "Typographie cinétique",
-        approach_2_desc: "Animer les mots pour qu'ils se déplacent et réagissent comme des éléments vivants dans le cadre.",
-        approach_3_title: "Compositing",
-        approach_3_desc: "Fusionner de manière transparente le texte numérique avec les images tournées en prise de vue réelle à Paris.",
-        approach_4_title: "Intégration de l'art français",
-        approach_4_desc: "Incorporer diverses œuvres d'art françaises pour faire le pont entre la poésie slovène et la culture visuelle française.",
-        cv_title: "CV de l'artiste",
-        cv_subtitle: "Artiste visuelle et cinéaste basée à Ljubljana, Slovénie.",
-        cv_role: "Artiste visuelle et cinéaste",
-        cv_bio: "Étudiante en communication visuelle, spécialisée en motion graphics et montage vidéo. Très adaptable, créative et expérimentée dans des environnements de studio internationaux.",
-        cv_education_title: "Formation",
-        cv_edu_1_school: "Faculté de Design, Ljubljana",
-        cv_edu_1_desc: "Licence en Communication Visuelle — 2ème année (en cours), Niveau CEC 6",
-        cv_edu_2_desc: "Semestre d'échange, Cinéma d'animation — Hiver/Été 2026–2027 (prévu)",
-        cv_work_title: "Expérience professionnelle",
-        cv_work_1_title: "Superviseuse Post-Production — Split Studio",
-        cv_work_1_meta: "São Paulo, Brésil | juillet 2025 – septembre 2025",
-        cv_work_1_skills: "Effets visuels, shading, montage vidéo, retouche d'images, montage sonore",
-        cv_work_2_title: "Animatrice 3D — Sintesi / HUB",
-        cv_work_2_meta: "Trieste, Italie | janvier 2023 – février 2023",
-        cv_work_2_skills: "Sculpture 3D, animation, montage vidéo, retouche d'images",
-        cv_projects_title: "Projet sélectionné",
-        cv_project_1_title: "Visualiser le vers",
-        cv_project_1_desc: "Projet vidéo de recherche-création soutenu par la Faculté de Design et aligné sur le Plan d'action Slovénie–France 2024–2027. Un court métrage animé de 3–5 minutes basé sur le poème \"8.\" de Meta Kušar.",
-        cv_skills_title: "Domaines de pratique",
-        cv_languages_title: "Langues",
-        cv_lang_1_name: "Portugais",
-        cv_lang_1_level: "Langue maternelle",
-        cv_lang_2_name: "Slovène",
-        cv_lang_2_level: "C1",
-        cv_lang_3_name: "Anglais",
-        cv_lang_3_level: "C1",
-        cv_lang_4_name: "Français",
-        cv_lang_4_level: "B1 (en cours d'apprentissage)",
-        cv_contact_title: "Contact",
-        contact_title: "Contact",
-        contact_p: "Pour toute question concernant le projet, la collaboration institutionnelle ou la presse :",
-        contact_institution: "Faculté de Design, Ljubljana",
-        footer: "© 2025 Lana das Neves Ravbar Oliveira. Projet soutenu par la Faculté de Design, Ljubljana."
-      },
-      pt: {
-        nav_project: "Projeto",
-        nav_poem: "Poema",
-        nav_approach: "Abordagem",
-        nav_cv: "CV da Artista",
-        nav_contact: "Contacto",
-        hero_label: "Projeto de vídeo de pesquisa-criação",
-        hero_title: "Visualizando o verso",
-        hero_subtitle: "Um projeto de vídeo de pesquisa-criação de poetas eslovenos em língua francesa",
-        hero_byline: "Por Lana das Neves Ravbar Oliveira",
-        project_title: "O Projeto",
-        project_subtitle: "Uma iniciativa para a implementação direta do Plano de Ação Eslovénia–França 2024–2027",
-        project_p1: "Esta iniciativa reúne a Faculdade de Design em Liubliana e a ECV École de Création Visuelle em Paris para criar um curta-metragem de animação baseado no poema \"8.\" da poetisa eslovena Meta Kušar.",
-        project_p2: "O filme combina efeitos visuais especiais com imagens reais filmadas em Paris, integrando tipografia cinética e motion design para trazer o poema ao espaço físico. Constitui uma implementação direta do Plano de Ação Eslovénia–França 2024–2027.",
-        project_p3: "Estendendo-se por dois semestres (inverno 2026/27 e verão 2027), o projeto é estruturado como um bloco académico único e indivisível que combina aquisição técnica em Paris com produção completa e finalização.",
-        project_goals_title: "Objetivos estratégicos",
-        project_goal_1: "Apoiar a mobilidade estudantil e parcerias universitárias",
-        project_goal_2: "Co-produzir filmes esloveno-franceses",
-        project_goal_3: "Promover contactos culturais entre França e Eslovénia",
-        project_goal_4: "Apoiar a mobilidade de artistas",
-        project_inst_title: "Instituições parceiras",
-        project_inst_fd: " — Supervisão académica e validação do projeto",
-        project_inst_ecv: " — Formação técnica, mentoria e ECTS",
-        project_inst_min: " — Apoio estratégico para a diplomacia cultural",
-        poem_subtitle: "Meta Kušar — Texto original esloveno com tradução francesa",
-        poem_note: "O poema explora como a natureza permanece constante enquanto a mente do poeta vagueia através do tempo, memória e perda — um tema perfeito para tradução visual.",
-        approach_title: "Abordagem artística",
-        approach_subtitle: "Em vez de simples legendas, o projeto utiliza animação digital avançada para fundir texto com realidade.",
-        approach_1_title: "Motion design",
-        approach_1_desc: "Metamorfosear objetos uns nos outros para visualizar transições poéticas entre memória, natureza e corpo.",
-        approach_2_title: "Tipografia cinética",
-        approach_2_desc: "Animar palavras para que se movam e reajam como elementos vivos no enquadramento.",
-        approach_3_title: "Compositing",
-        approach_3_desc: "Fundir perfeitamente texto digital com imagens de acção ao vivo filmadas em Paris.",
-        approach_4_title: "Integração da arte francesa",
-        approach_4_desc: "Incorporar diversas obras de arte francesas para ligar a poesia eslovena à cultura visual francesa.",
-        cv_title: "CV da Artista",
-        cv_subtitle: "Artista visual e cineasta baseada em Liubliana, Eslovénia.",
-        cv_role: "Artista visual e cineasta",
-        cv_bio: "Estudante de Comunicação Visual com foco especializado em motion graphics e edição de vídeo. Altamente adaptável, criativa e experiente em ambientes de estúdio internacionais.",
-        cv_education_title: "Formação",
-        cv_edu_1_school: "Faculdade de Design, Liubliana",
-        cv_edu_1_desc: "Licenciatura em Comunicação Visual — 2º ano (em curso), Nível EQF 6",
-        cv_edu_2_desc: "Semestre de intercâmbio, Cinema de Animação — Inverno/Verão 2026–2027 (planeado)",
-        cv_work_title: "Experiência profissional",
-        cv_work_1_title: "Supervisora de Pós-Produção — Split Studio",
-        cv_work_1_meta: "São Paulo, Brasil | julho 2025 – setembro 2025",
-        cv_work_1_skills: "Efeitos visuais, shading, edição de vídeo, edição de imagens, edição de som",
-        cv_work_2_title: "Animadora 3D — Sintesi / HUB",
-        cv_work_2_meta: "Trieste, Itália | janeiro 2023 – fevereiro 2023",
-        cv_work_2_skills: "Escultura 3D, animação, edição de vídeo, edição de imagens",
-        cv_projects_title: "Projeto selecionado",
-        cv_project_1_title: "Visualizando o verso",
-        cv_project_1_desc: "Projeto de vídeo de pesquisa-criação apoiado pela Faculdade de Design e alinhado com o Plano de Ação Eslovénia–França 2024–2027. Um curta-metragem de animação de 3–5 minutos baseado no poema \"8.\" de Meta Kušar.",
-        cv_skills_title: "Áreas de prática",
-        cv_languages_title: "Línguas",
-        cv_lang_1_name: "Português",
-        cv_lang_1_level: "Nativo",
-        cv_lang_2_name: "Esloveno",
-        cv_lang_2_level: "C1",
-        cv_lang_3_name: "Inglês",
-        cv_lang_3_level: "C1",
-        cv_lang_4_name: "Francês",
-        cv_lang_4_level: "B1 (a aprender)",
-        cv_contact_title: "Contacto",
-        contact_title: "Contacto",
-        contact_p: "Para questões sobre o projeto, colaboração institucional ou imprensa:",
-        contact_institution: "Faculdade de Design, Liubliana",
-        footer: "© 2025 Lana das Neves Ravbar Oliveira. Projeto apoiado pela Faculdade de Design, Liubliana."
-      }
-    };
+  "en": {
+    "nav_project": "Project",
+    "nav_poem": "Poem",
+    "nav_approach": "Approach",
+    "nav_cv": "Artist CV",
+    "nav_contact": "Contact",
+    "hero_label": "Independent artistic project",
+    "hero_title": "Visualizing the Verse",
+    "hero_subtitle": "A planned independent video poem of a Slovenian poem, in Slovenian and in French, to be filmed in Paris",
+    "hero_byline": "By Lana das Neves Oliveira Ravbar",
+    "project_title": "The Project",
+    "project_subtitle": "An independent artistic project, planned for Paris in 2027. It is not part of a study programme. It has not started yet, and it is not yet funded.",
+    "project_p1": "Visualizing the Verse is an independent artistic project by Lana das Neves Oliveira Ravbar. She will create a new short video poem, about 3 to 5 minutes long, based on the poem \"8.\" by the Slovenian poet Meta Kušar, with the French translation by Barbara Pogačnik and Alain Lance.",
+    "project_p2": "The poem will be heard and seen in Slovenian and in French, through footage that will be filmed in Paris and its surroundings. Kinetic typography, motion design and compositing will put the words into the filmed spaces. Each line is matched with a real place, so the viewer understands the poem through the images, in both languages at once.",
+    "project_p3": "The work is planned for 21 days in Paris, from 29 April to 19 May 2027. Travel is by FlixBus from Ljubljana and back, on 28 April and 20 May 2027. The project has not started yet and is not yet funded. The finished video poem will be submitted to festivals and published on Vimeo and YouTube, free to watch.",
+    "project_goals_title": "The plan",
+    "project_goal_1": "A new bilingual video poem, about 3 to 5 minutes long",
+    "project_goal_2": "Filming in Paris from 29 April to 19 May 2027 (21 days)",
+    "project_goal_4": "Free publication on Vimeo and YouTube",
+    "poem_subtitle": "Meta Kušar, original Slovenian, with the French translation by Barbara Pogačnik and Alain Lance",
+    "poem_note": "The poem explores how nature remains constant while the poet's mind wanders through time, memory and loss. It is a strong subject for a visual reading.",
+    "approach_title": "Artistic Approach",
+    "approach_subtitle": "The text of the poem will not appear only as subtitles. It becomes part of the image.",
+    "approach_1_title": "Motion Design",
+    "approach_1_desc": "Morphing objects into one another to visualize poetic transitions between memory, nature, and the body.",
+    "approach_2_title": "Kinetic Typography",
+    "approach_2_desc": "Animating words so they move and react like living elements within the frame.",
+    "approach_3_title": "Compositing",
+    "approach_3_desc": "Blending digital text with live footage that will be filmed in Paris.",
+    "approach_4_title": "French Art Integration",
+    "approach_4_desc": "References to French art and heritage, such as gardens, sculptures and monuments in Paris, connect the Slovenian poem with French visual culture.",
+    "cv_title": "Artist CV",
+    "cv_subtitle": "Visual artist based in Ljubljana, Slovenia. She studies at the Faculty of Design in Ljubljana.",
+    "cv_role": "Visual artist",
+    "cv_bio": "Student of Visual Communication at the Faculty of Design in Ljubljana, with a focus on motion graphics, VFX and compositing. She has worked in international studio environments in Brazil and Italy, including visual effects on two Hello Kitty episodes at Split Studio for Sanrio.",
+    "cv_education_title": "Education",
+    "cv_edu_1_school": "Faculty of Design, Ljubljana",
+    "cv_edu_1_desc": "BA in Visual Communication, 2024 to present, EQF Level 6",
+    "cv_work_title": "Work Experience",
+    "cv_work_1_title": "Post-production intern (VFX), Split Studio",
+    "cv_work_1_meta": "São Paulo, Brazil | July 2025 to September 2025",
+    "cv_work_1_skills": "Visual effects (VFX) on two episodes of a Hello Kitty animated series produced by Split Studio for Sanrio. Compositing, shading, and video, image and sound editing.",
+    "cv_work_2_title": "3D animation intern, Sintesi/HUB",
+    "cv_work_2_meta": "Trieste, Italy | January 2023 to February 2023",
+    "cv_work_2_skills": "A short 3D animated video for Old Wild West. 3D sculpting, animation, and image and video editing.",
+    "cv_projects_title": "Personal artistic project",
+    "cv_project_1_title": "Visualizing the Verse",
+    "cv_project_1_desc": "A planned independent video poem, about 3 to 5 minutes, based on the poem \"8.\" by Meta Kušar, with the French translation by Barbara Pogačnik and Alain Lance. To be filmed in Paris from 29 April to 19 May 2027. The project has not started yet and is not yet funded.",
+    "cv_skills_title": "Areas of Practice",
+    "cv_languages_title": "Languages",
+    "cv_lang_1_name": "Portuguese",
+    "cv_lang_1_level": "Native",
+    "cv_lang_2_name": "Slovenian",
+    "cv_lang_2_level": "B2",
+    "cv_lang_3_name": "English",
+    "cv_lang_3_level": "C1",
+    "cv_lang_4_name": "French",
+    "cv_lang_4_level": "B1 (learning)",
+    "cv_contact_title": "Contact",
+    "contact_title": "Contact",
+    "contact_p": "For questions about the project, or for press:",
+    "contact_institution": "Faculty of Design, Ljubljana",
+    "footer": "© 2026 Lana das Neves Oliveira Ravbar",
+    "locations_title": "Planned filming locations",
+    "locations_intro": "This list is not final. The places will be confirmed on site, following each site's rules for filming.",
+    "cv_project_1_dates": "(planned for 2027)"
+  },
+  "sl": {
+    "nav_project": "Projekt",
+    "nav_poem": "Pesem",
+    "nav_approach": "Pristop",
+    "nav_cv": "Umetnikov CV",
+    "nav_contact": "Kontakt",
+    "hero_label": "Samostojni umetniški projekt",
+    "hero_title": "Vizualizacija verza",
+    "hero_subtitle": "Načrtovana samostojna video pesem po slovenski pesmi, v slovenščini in francoščini, ki bo posneta v Parizu",
+    "hero_byline": "Avtorica: Lana das Neves Oliveira Ravbar",
+    "project_title": "Projekt",
+    "project_subtitle": "Samostojni umetniški projekt, načrtovan za Pariz v letu 2027. Ni del študijskega programa. Se še ni začel in še ni financiran.",
+    "project_p1": "Vizualizacija verza je samostojni umetniški projekt Lane das Neves Oliveira Ravbar. Ustvarila bo novo kratko video pesem, dolgo približno 3 do 5 minut, po pesmi \"8.\" slovenske pesnice Mete Kušar, s francoskim prevodom Barbare Pogačnik in Alaina Lancea.",
+    "project_p2": "Pesem bo slišana in videna v slovenščini in francoščini, skozi posnetke, ki bodo posneti v Parizu in okolici. Kinetična tipografija, motion design in kompoziting bodo besede umestili v posnete prostore. Vsak verz je povezan z resničnim krajem, da gledalec razume pesem skozi slike, v obeh jezikih hkrati.",
+    "project_p3": "Delo je načrtovano za 21 dni v Parizu, od 29. aprila do 19. maja 2027. Potovanje bo s FlixBusom iz Ljubljane in nazaj, 28. aprila in 20. maja 2027. Projekt se še ni začel in še ni financiran. Končana video pesem bo oddana na festivale in objavljena na Vimeu in YouTubu, kjer bo prosto dostopna.",
+    "project_goals_title": "Načrt",
+    "project_goal_1": "Nova dvojezična video pesem, dolga približno 3 do 5 minut",
+    "project_goal_2": "Snemanje v Parizu od 29. aprila do 19. maja 2027 (21 dni)",
+    "project_goal_4": "Brezplačna objava na Vimeu in YouTubu",
+    "poem_subtitle": "Meta Kušar, izvirna slovenščina, s francoskim prevodom Barbare Pogačnik in Alaina Lancea",
+    "poem_note": "Pesem raziskuje, kako narava ostaja nespremenjena, medtem ko se pesničin um potepa skozi čas, spomin in izgubo. Je močna tema za vizualno branje.",
+    "approach_title": "Umetniški pristop",
+    "approach_subtitle": "Besedilo pesmi ne bo nastopalo samo kot podnapisi. Postane del slike.",
+    "approach_1_title": "Motion design",
+    "approach_1_desc": "Preoblikovanje predmetov drug v drugega za vizualizacijo pesniških prehodov med spominom, naravo in telesom.",
+    "approach_2_title": "Kinetična tipografija",
+    "approach_2_desc": "Animacija besed, da se gibljejo in odzivajo kot živi elementi v kadru.",
+    "approach_3_title": "Kompoziting",
+    "approach_3_desc": "Zlivanje digitalnega besedila s posnetki v živo, ki bodo posneti v Parizu.",
+    "approach_4_title": "Integracija francoske umetnosti",
+    "approach_4_desc": "Sklicevanja na francosko umetnost in dediščino, denimo vrtove, kipe in spomenike v Parizu, povežejo slovensko pesem s francosko vizualno kulturo.",
+    "cv_title": "Umetnikov CV",
+    "cv_subtitle": "Vizualna umetnica iz Ljubljane, Slovenija. Študira na Fakulteti za dizajn v Ljubljani.",
+    "cv_role": "Vizualna umetnica",
+    "cv_bio": "Študentka vizualne komunikacije na Fakulteti za dizajn v Ljubljani, s poudarkom na motion graphics, VFX in kompozitingu. Delala je v mednarodnih studijskih okoljih v Braziliji in Italiji, med drugim na vizualnih učinkih za dve epizodi Hello Kitty v studiu Split za Sanrio.",
+    "cv_education_title": "Izobrazba",
+    "cv_edu_1_school": "Fakulteta za dizajn, Ljubljana",
+    "cv_edu_1_desc": "Diploma BA iz vizualne komunikacije, 2024 do danes, raven EQF 6",
+    "cv_work_title": "Delovne izkušnje",
+    "cv_work_1_title": "Pripravnica za postprodukcijo (VFX), Split Studio",
+    "cv_work_1_meta": "São Paulo, Brazilija | od julija 2025 do septembra 2025",
+    "cv_work_1_skills": "Vizualni učinki (VFX) na dveh epizodah animirane serije Hello Kitty, ki jo je za Sanrio proizvedel studio Split. Kompoziting, senčenje ter montaža videa, slik in zvoka.",
+    "cv_work_2_title": "Pripravnica za 3D animacijo, Sintesi/HUB",
+    "cv_work_2_meta": "Trst, Italija | od januarja 2023 do februarja 2023",
+    "cv_work_2_skills": "Kratek 3D animirani video za Old Wild West. 3D kiparstvo, animacija ter obdelava slik in videa.",
+    "cv_projects_title": "Osebni umetniški projekt",
+    "cv_project_1_title": "Vizualizacija verza",
+    "cv_project_1_desc": "Načrtovana samostojna video pesem, dolga približno 3 do 5 minut, po pesmi \"8.\" Mete Kušar, s francoskim prevodom Barbare Pogačnik in Alaina Lancea. Posneta bo v Parizu od 29. aprila do 19. maja 2027. Projekt se še ni začel in še ni financiran.",
+    "cv_skills_title": "Področja prakse",
+    "cv_languages_title": "Jeziki",
+    "cv_lang_1_name": "Portugalščina",
+    "cv_lang_1_level": "Materinščina",
+    "cv_lang_2_name": "Slovenščina",
+    "cv_lang_2_level": "B2",
+    "cv_lang_3_name": "Angleščina",
+    "cv_lang_3_level": "C1",
+    "cv_lang_4_name": "Francoščina",
+    "cv_lang_4_level": "B1 (učenje)",
+    "cv_contact_title": "Kontakt",
+    "contact_title": "Kontakt",
+    "contact_p": "Za vprašanja o projektu ali za medije:",
+    "contact_institution": "Fakulteta za dizajn, Ljubljana",
+    "footer": "© 2026 Lana das Neves Oliveira Ravbar",
+    "locations_title": "Načrtovane lokacije snemanja",
+    "locations_intro": "Ta seznam ni končen. Kraji bodo potrjeni na mestu samem, v skladu s pravili posameznega prizorišča za snemanje.",
+    "cv_project_1_dates": "(načrtovano za leto 2027)"
+  },
+  "fr": {
+    "nav_project": "Projet",
+    "nav_poem": "Poème",
+    "nav_approach": "Démarche",
+    "nav_cv": "CV de l'artiste",
+    "nav_contact": "Contact",
+    "hero_label": "Projet artistique indépendant",
+    "hero_title": "Visualiser le vers",
+    "hero_subtitle": "Un poème vidéo indépendant et prévu, d'après un poème slovène, en slovène et en français, à tourner à Paris",
+    "hero_byline": "Par Lana das Neves Oliveira Ravbar",
+    "project_title": "Le Projet",
+    "project_subtitle": "Un projet artistique indépendant, prévu à Paris en 2027. Il ne fait pas partie d'un programme d'études. Il n'a pas encore commencé et n'est pas encore financé.",
+    "project_p1": "Visualiser le vers est un projet artistique indépendant de Lana das Neves Oliveira Ravbar. Elle créera un nouveau court poème vidéo, d'environ 3 à 5 minutes, d'après le poème \"8.\" de la poétesse slovène Meta Kušar, dans la traduction française de Barbara Pogačnik et Alain Lance.",
+    "project_p2": "Le poème sera entendu et vu en slovène et en français, à travers des images qui seront tournées à Paris et dans ses environs. La typographie cinétique, le motion design et le compositing inséreront les mots dans les lieux filmés. Chaque vers est associé à un lieu réel, pour que le spectateur comprenne le poème par les images, dans les deux langues à la fois.",
+    "project_p3": "Le travail est prévu pour 21 jours à Paris, du 29 avril au 19 mai 2027. Le voyage se fait en FlixBus depuis Ljubljana et au retour, les 28 avril et 20 mai 2027. Le projet n'a pas encore commencé et n'est pas encore financé. Le poème vidéo achevé sera soumis à des festivals et publié sur Vimeo et YouTube, en accès libre.",
+    "project_goals_title": "Le plan",
+    "project_goal_1": "Un nouveau poème vidéo bilingue, d'environ 3 à 5 minutes",
+    "project_goal_2": "Tournage à Paris du 29 avril au 19 mai 2027 (21 jours)",
+    "project_goal_4": "Publication libre sur Vimeo et YouTube",
+    "poem_subtitle": "Meta Kušar, texte original slovène, dans la traduction française de Barbara Pogačnik et Alain Lance",
+    "poem_note": "Le poème explore comment la nature reste constante tandis que l'esprit de la poète vagabonde à travers le temps, la mémoire et la perte. C'est un sujet fort pour une lecture visuelle.",
+    "approach_title": "Démarche artistique",
+    "approach_subtitle": "Le texte du poème n'apparaîtra pas seulement comme des sous-titres. Il fait partie de l'image.",
+    "approach_1_title": "Motion design",
+    "approach_1_desc": "Métamorphoser les objets les uns dans les autres pour visualiser les transitions poétiques entre mémoire, nature et corps.",
+    "approach_2_title": "Typographie cinétique",
+    "approach_2_desc": "Animer les mots pour qu'ils se déplacent et réagissent comme des éléments vivants dans le cadre.",
+    "approach_3_title": "Compositing",
+    "approach_3_desc": "Mélanger le texte numérique avec des images réelles qui seront tournées à Paris.",
+    "approach_4_title": "Intégration de l'art français",
+    "approach_4_desc": "Des références à l'art et au patrimoine français, tels que jardins, sculptures et monuments à Paris, relient le poème slovène à la culture visuelle française.",
+    "cv_title": "CV de l'artiste",
+    "cv_subtitle": "Artiste visuelle basée à Ljubljana, Slovénie. Elle étudie à la Faculté de Design de Ljubljana.",
+    "cv_role": "Artiste visuelle",
+    "cv_bio": "Étudiante en communication visuelle à la Faculté de Design de Ljubljana, avec un accent sur le motion graphics, les VFX et le compositing. Elle a travaillé dans des studios internationaux au Brésil et en Italie, notamment sur les effets visuels de deux épisodes de Hello Kitty au Split Studio pour Sanrio.",
+    "cv_education_title": "Formation",
+    "cv_edu_1_school": "Faculté de Design, Ljubljana",
+    "cv_edu_1_desc": "Licence en communication visuelle, 2024 à aujourd'hui, niveau CEC 6",
+    "cv_work_title": "Expérience professionnelle",
+    "cv_work_1_title": "Stagiaire en post-production (VFX), Split Studio",
+    "cv_work_1_meta": "São Paulo, Brésil | juillet 2025 à septembre 2025",
+    "cv_work_1_skills": "Effets visuels (VFX) sur deux épisodes d'une série animée Hello Kitty produite par Split Studio pour Sanrio. Compositing, shading, et montage vidéo, image et son.",
+    "cv_work_2_title": "Stagiaire en animation 3D, Sintesi/HUB",
+    "cv_work_2_meta": "Trieste, Italie | janvier 2023 à février 2023",
+    "cv_work_2_skills": "Une courte vidéo d'animation 3D pour Old Wild West. Sculpture 3D, animation, et retouche d'images et de vidéo.",
+    "cv_projects_title": "Projet artistique personnel",
+    "cv_project_1_title": "Visualiser le vers",
+    "cv_project_1_desc": "Un poème vidéo indépendant et prévu, d'environ 3 à 5 minutes, d'après le poème \"8.\" de Meta Kušar, dans la traduction française de Barbara Pogačnik et Alain Lance. Il sera tourné à Paris du 29 avril au 19 mai 2027. Le projet n'a pas encore commencé et n'est pas encore financé.",
+    "cv_skills_title": "Domaines de pratique",
+    "cv_languages_title": "Langues",
+    "cv_lang_1_name": "Portugais",
+    "cv_lang_1_level": "Langue maternelle",
+    "cv_lang_2_name": "Slovène",
+    "cv_lang_2_level": "B2",
+    "cv_lang_3_name": "Anglais",
+    "cv_lang_3_level": "C1",
+    "cv_lang_4_name": "Français",
+    "cv_lang_4_level": "B1 (en cours d'apprentissage)",
+    "cv_contact_title": "Contact",
+    "contact_title": "Contact",
+    "contact_p": "Pour toute question sur le projet, ou pour la presse :",
+    "contact_institution": "Faculté de Design, Ljubljana",
+    "footer": "© 2026 Lana das Neves Oliveira Ravbar",
+    "locations_title": "Lieux de tournage prévus",
+    "locations_intro": "Cette liste n'est pas définitive. Les lieux seront confirmés sur place, selon les règles de tournage de chaque site.",
+    "cv_project_1_dates": "(prévu pour 2027)"
+  },
+  "pt": {
+    "nav_project": "Projeto",
+    "nav_poem": "Poema",
+    "nav_approach": "Abordagem",
+    "nav_cv": "CV da Artista",
+    "nav_contact": "Contacto",
+    "hero_label": "Projeto artístico independente",
+    "hero_title": "Visualizando o verso",
+    "hero_subtitle": "Um poema em vídeo independente e planeado, a partir de um poema esloveno, em esloveno e em francês, a filmar em Paris",
+    "hero_byline": "Por Lana das Neves Oliveira Ravbar",
+    "project_title": "O Projeto",
+    "project_subtitle": "Um projeto artístico independente, planeado para Paris em 2027. Não faz parte de um programa de estudos. Ainda não começou e ainda não tem financiamento.",
+    "project_p1": "Visualizando o verso é um projeto artístico independente de Lana das Neves Oliveira Ravbar. Ela criará um novo poema em vídeo curto, de cerca de 3 a 5 minutos, com base no poema \"8.\" da poetisa eslovena Meta Kušar, com a tradução francesa de Barbara Pogačnik e Alain Lance.",
+    "project_p2": "O poema será ouvido e visto em esloveno e em francês, através de imagens que serão filmadas em Paris e arredores. A tipografia cinética, o motion design e o compositing colocarão as palavras nos espaços filmados. Cada verso é associado a um lugar real, para que o espetador compreenda o poema através das imagens, nas duas línguas ao mesmo tempo.",
+    "project_p3": "O trabalho está planeado para 21 dias em Paris, de 29 de abril a 19 de maio de 2027. A viagem será de FlixBus desde Liubliana e de regresso, a 28 de abril e a 20 de maio de 2027. O projeto ainda não começou e ainda não tem financiamento. O poema em vídeo concluído será submetido a festivais e publicado no Vimeo e no YouTube, com acesso livre.",
+    "project_goals_title": "O plano",
+    "project_goal_1": "Um novo poema em vídeo bilingue, com cerca de 3 a 5 minutos",
+    "project_goal_2": "Filmagens em Paris de 29 de abril a 19 de maio de 2027 (21 dias)",
+    "project_goal_4": "Publicação livre no Vimeo e no YouTube",
+    "poem_subtitle": "Meta Kušar, original esloveno, com a tradução francesa de Barbara Pogačnik e Alain Lance",
+    "poem_note": "O poema explora como a natureza permanece constante enquanto a mente da poetisa vagueia através do tempo, da memória e da perda. É um tema forte para uma leitura visual.",
+    "approach_title": "Abordagem artística",
+    "approach_subtitle": "O texto do poema não aparecerá apenas como legendas. Passa a fazer parte da imagem.",
+    "approach_1_title": "Motion design",
+    "approach_1_desc": "Metamorfosear objetos uns nos outros para visualizar transições poéticas entre memória, natureza e corpo.",
+    "approach_2_title": "Tipografia cinética",
+    "approach_2_desc": "Animar palavras para que se movam e reajam como elementos vivos no enquadramento.",
+    "approach_3_title": "Compositing",
+    "approach_3_desc": "Fundir texto digital com imagens reais que serão filmadas em Paris.",
+    "approach_4_title": "Integração da arte francesa",
+    "approach_4_desc": "Referências à arte e ao património franceses, como jardins, esculturas e monumentos em Paris, ligam o poema esloveno à cultura visual francesa.",
+    "cv_title": "CV da Artista",
+    "cv_subtitle": "Artista visual baseada em Liubliana, Eslovénia. Estuda na Faculdade de Design em Liubliana.",
+    "cv_role": "Artista visual",
+    "cv_bio": "Estudante de Comunicação Visual na Faculdade de Design em Liubliana, com foco em motion graphics, VFX e compositing. Trabalhou em estúdios internacionais no Brasil e em Itália, incluindo efeitos visuais em dois episódios de Hello Kitty no Split Studio para a Sanrio.",
+    "cv_education_title": "Formação",
+    "cv_edu_1_school": "Faculdade de Design, Liubliana",
+    "cv_edu_1_desc": "Licenciatura em Comunicação Visual, 2024 até ao presente, nível EQF 6",
+    "cv_work_title": "Experiência profissional",
+    "cv_work_1_title": "Estagiária de pós-produção (VFX), Split Studio",
+    "cv_work_1_meta": "São Paulo, Brasil | julho 2025 a setembro 2025",
+    "cv_work_1_skills": "Efeitos visuais (VFX) em dois episódios de uma série de animação Hello Kitty produzida pelo Split Studio para a Sanrio. Compositing, shading, e edição de vídeo, imagem e som.",
+    "cv_work_2_title": "Estagiária de animação 3D, Sintesi/HUB",
+    "cv_work_2_meta": "Trieste, Itália | janeiro 2023 a fevereiro 2023",
+    "cv_work_2_skills": "Um curto vídeo de animação 3D para a Old Wild West. Escultura 3D, animação, e edição de imagem e vídeo.",
+    "cv_projects_title": "Projeto artístico pessoal",
+    "cv_project_1_title": "Visualizando o verso",
+    "cv_project_1_desc": "Um poema em vídeo independente e planeado, de cerca de 3 a 5 minutos, com base no poema \"8.\" de Meta Kušar, com a tradução francesa de Barbara Pogačnik e Alain Lance. Será filmado em Paris de 29 de abril a 19 de maio de 2027. O projeto ainda não começou e ainda não tem financiamento.",
+    "cv_skills_title": "Áreas de prática",
+    "cv_languages_title": "Línguas",
+    "cv_lang_1_name": "Português",
+    "cv_lang_1_level": "Nativo",
+    "cv_lang_2_name": "Esloveno",
+    "cv_lang_2_level": "B2",
+    "cv_lang_3_name": "Inglês",
+    "cv_lang_3_level": "C1",
+    "cv_lang_4_name": "Francês",
+    "cv_lang_4_level": "B1 (a aprender)",
+    "cv_contact_title": "Contacto",
+    "contact_title": "Contacto",
+    "contact_p": "Para questões sobre o projeto, ou para a imprensa:",
+    "contact_institution": "Faculdade de Design, Liubliana",
+    "footer": "© 2026 Lana das Neves Oliveira Ravbar",
+    "locations_title": "Locais de filmagem planeados",
+    "locations_intro": "Esta lista não é definitiva. Os lugares serão confirmados no local, segundo as regras de filmagem de cada sítio.",
+    "cv_project_1_dates": "(planeado para 2027)"
+  }
+};
 
     function setLanguage(lang) {
       document.documentElement.lang = lang;
@@ -1089,8 +1169,17 @@ pas idolâtrer.</div>
 
     function toggleMenu() {
       const nav = document.querySelector('.nav-links');
-      nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+      const button = document.querySelector('.mobile-menu-btn');
+      const isOpen = nav.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
     }
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.remove('open');
+        document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'false');
+      });
+    });
   </script>
 </body>
 </html>
